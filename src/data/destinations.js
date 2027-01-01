@@ -16,7 +16,8 @@ export const CIRCUITS = [
     duration: '7–9 Days',
     distance: '1,120 km',
     description: 'The supreme spiritual corridor of North India: Kashi Vishwanath, Ayodhya Ram Janmabhoomi, Prayagraj Triveni Sangam, Naimisharanya Dham & Mathura-Vrindavan.',
-    sites: [105, 110, 111, 112, 113],
+    sites: [112, 113, 110, 105, 111],
+    stops: ['Mathura', 'Naimisharanya', 'Ayodhya', 'Varanasi', 'Prayagraj'],
     polyline: [
       [27.4924, 77.6737], // Mathura-Vrindavan
       [27.3486, 80.4856], // Naimisharanya Dham
@@ -34,6 +35,7 @@ export const CIRCUITS = [
     distance: '4,850 km',
     description: 'The supreme quadrilateral pilgrimage established by Adi Shankaracharya in the 8th century spanning Badrinath (North), Puri (East), Rameswaram (South), and Dwarka (West).',
     sites: [104, 115, 118, 116],
+    stops: ['Badrinath', 'Puri', 'Rameswaram', 'Dwarka'],
     polyline: [
       [30.7433, 79.4938], // Badrinath (North)
       [19.8135, 85.8312], // Puri Jagannath (East)
@@ -49,7 +51,8 @@ export const CIRCUITS = [
     duration: '10–12 Days',
     distance: '1,450 km',
     description: 'The holiest Himalayan pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath in the Garhwal Himalayas.',
-    sites: [101, 102, 103, 104],
+    sites: [203, 101, 102, 103, 104],
+    stops: ['Rishikesh', 'Yamunotri', 'Gangotri', 'Kedarnath', 'Badrinath'],
     polyline: [
       [30.0869, 78.2676], // Rishikesh
       [30.9992, 78.4604], // Yamunotri
@@ -66,7 +69,8 @@ export const CIRCUITS = [
     duration: '5–6 Days',
     distance: '680 km',
     description: 'Follow the footsteps of Gautama Buddha: Mahabodhi Temple in Bodh Gaya, First Sermon in Sarnath (Varanasi), and Ancient Nalanda University.',
-    sites: [114, 105, 403],
+    sites: [114, 403, 105],
+    stops: ['Bodh Gaya', 'Nalanda', 'Sarnath'],
     polyline: [
       [24.6961, 84.9913], // Bodh Gaya
       [25.1357, 85.4439], // Nalanda
@@ -81,7 +85,8 @@ export const CIRCUITS = [
     duration: '7–9 Days',
     distance: '1,820 km',
     description: 'Connect with the divine vibrations of Somnath, Mahakaleshwar, Omkareshwar, Kashi Vishwanath, and Kedarnath.',
-    sites: [117, 106, 107, 105, 103],
+    sites: [117, 107, 106, 105, 103],
+    stops: ['Somnath', 'Omkareshwar', 'Ujjain', 'Varanasi', 'Kedarnath'],
     polyline: [
       [20.8880, 70.4012], // Somnath
       [22.2464, 76.1517], // Omkareshwar
@@ -98,7 +103,8 @@ export const CIRCUITS = [
     duration: '6–8 Days',
     distance: '920 km',
     description: 'Traverse colonial Shimla, Solang Valley adventure in Manali, and the Tibetan serenity of Dharamshala.',
-    sites: [201, 202, 203, 301],
+    sites: [202, 201, 301],
+    stops: ['Shimla', 'Manali', 'Solang', 'Dharamshala'],
     polyline: [
       [31.1048, 77.1734], // Shimla
       [32.2432, 77.1892], // Manali
@@ -114,7 +120,8 @@ export const CIRCUITS = [
     duration: '4–5 Days',
     distance: '430 km',
     description: 'Marvel at monumental 10th–12th century Dravidian granite architecture across Thanjavur and Chidambaram.',
-    sites: [6, 7, 8, 1],
+    sites: [1, 6],
+    stops: ['Chidambaram', 'Gangaikonda Cholapuram', 'Darasuram', 'Thanjavur'],
     polyline: [
       [11.3996, 79.6937], // Chidambaram
       [11.2085, 79.4497], // Gangaikonda Cholapuram
@@ -145,9 +152,9 @@ export const DESTINATIONS = [
     history: "Ancient capital of the Solar Dynasty (Suryavansha) described in Valmiki Ramayana. Consecrated in 2024 as a global spiritual epicenter.",
     darshanTimings: "6:30 AM – 12:00 PM, 2:00 PM – 9:30 PM (Shringaar Aarti at 6:30 AM)",
     stays: [
-      { name: "OYO Townhouse Ram Janmabhoomi View", type: "OYO Townhouse", distance: "600 m to Mandir", rating: 4.9, price: 2650, amenities: ["Mandir View", "AC", "Satvik Food", "WiFi"] },
-      { name: "OYO Flagship Sarayu Riverfront Inn", type: "OYO Flagship", distance: "1.2 km", rating: 4.7, price: 1850, amenities: ["River Walk", "24x7 Assistance", "AC"] },
-      { name: "OYO Premium Ayodhya Heritage Suites", type: "OYO Premium", distance: "850 m", rating: 4.8, price: 3100, amenities: ["VIP Transit", "Satvik Dining", "Family Suites"] }
+      { name: "Ram Janmabhoomi View", type: "Hotel", distance: "600 m to Mandir", rating: 4.9, price: 2650, amenities: ["Mandir View", "AC", "Satvik Food", "WiFi"] },
+      { name: "Sarayu Riverfront Inn", type: "Hotel", distance: "1.2 km", rating: 4.7, price: 1850, amenities: ["River Walk", "24x7 Assistance", "AC"] },
+      { name: "Ayodhya Heritage Suites", type: "Hotel", distance: "850 m", rating: 4.8, price: 3100, amenities: ["VIP Transit", "Satvik Dining", "Family Suites"] }
     ]
   },
   {
@@ -169,8 +176,8 @@ export const DESTINATIONS = [
     history: "Celebrated in the Skanda Purana. Reconstructed by Queen Ahilyabai Holkar in 1780 CE, now revitalized into a magnificent riverfront corridor.",
     darshanTimings: "3:00 AM – 11:00 PM (Mangala Aarti: 3:00 AM, Sapta Rishi Aarti: 7:00 PM)",
     stays: [
-      { name: "OYO Townhouse Ghatview Varanasi", type: "OYO Townhouse", distance: "450 m to Ghat", rating: 4.8, price: 2150, amenities: ["Ghat View", "AC", "Buffet Breakfast"] },
-      { name: "OYO Flagship Sacred City Inn", type: "OYO Flagship", distance: "1.1 km", rating: 4.5, price: 1499, amenities: ["WiFi", "24x7 Room Service"] }
+      { name: "Ghatview Varanasi", type: "Hotel", distance: "450 m to Ghat", rating: 4.8, price: 2150, amenities: ["Ghat View", "AC", "Buffet Breakfast"] },
+      { name: "Sacred City Inn", type: "Hotel", distance: "1.1 km", rating: 4.5, price: 1499, amenities: ["WiFi", "24x7 Room Service"] }
     ]
   },
   {
@@ -192,8 +199,8 @@ export const DESTINATIONS = [
     history: "Site where Lord Brahma performed the first Prakrishta Yajna after creation. Renowned worldwide as the host of the Maha Kumbh Mela.",
     darshanTimings: "Boat Darshan at Sangam: 5:00 AM – 7:00 PM (Hanuman Mandir open till 10:00 PM)",
     stays: [
-      { name: "OYO Townhouse Sangam View Prayagraj", type: "OYO Townhouse", distance: "1.5 km to Sangam", rating: 4.7, price: 2200, amenities: ["Riverfront Access", "AC", "WiFi"] },
-      { name: "OYO Flagship Civil Lines Inn", type: "OYO Flagship", distance: "3.0 km", rating: 4.5, price: 1600, amenities: ["Parking", "AC", "24x7 Service"] }
+      { name: "Sangam View Prayagraj", type: "Hotel", distance: "1.5 km to Sangam", rating: 4.7, price: 2200, amenities: ["Riverfront Access", "AC", "WiFi"] },
+      { name: "Civil Lines Inn", type: "Hotel", distance: "3.0 km", rating: 4.5, price: 1600, amenities: ["Parking", "AC", "24x7 Service"] }
     ]
   },
   {
@@ -215,8 +222,8 @@ export const DESTINATIONS = [
     history: "Capital of the ancient Shurasena Kingdom. Center of the Braj region visited by millions for Janmashtami and Lathmar Holi.",
     darshanTimings: "5:00 AM – 12:00 PM, 4:00 PM – 9:30 PM",
     stays: [
-      { name: "OYO Townhouse Vrindavan Divine Stay", type: "OYO Townhouse", distance: "Near Prem Mandir", rating: 4.8, price: 2350, amenities: ["Temple Shuttle", "AC", "Pure Veg"] },
-      { name: "OYO Flagship Krishna Janmabhoomi Road", type: "OYO Flagship", distance: "700 m to Janmasthan", rating: 4.6, price: 1750, amenities: ["AC", "WiFi", "Parking"] }
+      { name: "Vrindavan Divine Stay", type: "Hotel", distance: "Near Prem Mandir", rating: 4.8, price: 2350, amenities: ["Temple Shuttle", "AC", "Pure Veg"] },
+      { name: "Krishna Janmabhoomi Road", type: "Hotel", distance: "700 m to Janmasthan", rating: 4.6, price: 1750, amenities: ["AC", "WiFi", "Parking"] }
     ]
   },
   {
@@ -238,8 +245,8 @@ export const DESTINATIONS = [
     history: "Lord Brahma rolled his Manomaya Chakra to mark the center of the Earth where it stopped, forming the miraculous circular Chakra Teerth.",
     darshanTimings: "5:00 AM – 8:30 PM",
     stays: [
-      { name: "OYO Naimisharanya Pilgrim Retreat", type: "OYO Rooms", distance: "400 m to Chakra Teerth", rating: 4.6, price: 1650, amenities: ["Hot Water", "Satvik Food", "Temple Walk"] },
-      { name: "OYO Gomti Riverside Ashraya", type: "OYO Spot On", distance: "1.1 km", rating: 4.4, price: 1350, amenities: ["Quiet Ambience", "Power Backup"] }
+      { name: "Naimisharanya Pilgrim Retreat", type: "Hotel", distance: "400 m to Chakra Teerth", rating: 4.6, price: 1650, amenities: ["Hot Water", "Satvik Food", "Temple Walk"] },
+      { name: "Gomti Riverside Ashraya", type: "Hotel", distance: "1.1 km", rating: 4.4, price: 1350, amenities: ["Quiet Ambience", "Power Backup"] }
     ]
   },
 
@@ -263,8 +270,8 @@ export const DESTINATIONS = [
     history: "First built by Emperor Ashoka in the 3rd century BCE with its majestic 55-meter pyramidical brick spire recognized as a UNESCO World Heritage site.",
     darshanTimings: "5:00 AM – 9:00 PM (Chanting at 5:30 AM & 6:00 PM)",
     stays: [
-      { name: "OYO Townhouse Bodhi Tree Sanctuary", type: "OYO Townhouse", distance: "500 m to Temple", rating: 4.8, price: 2100, amenities: ["Meditation Garden", "AC", "WiFi"] },
-      { name: "OYO Flagship Nirvana Retreat", type: "OYO Flagship", distance: "900 m", rating: 4.5, price: 1550, amenities: ["AC", "Restaurant", "Airport Shuttle"] }
+      { name: "Bodhi Tree Sanctuary", type: "Hotel", distance: "500 m to Temple", rating: 4.8, price: 2100, amenities: ["Meditation Garden", "AC", "WiFi"] },
+      { name: "Nirvana Retreat", type: "Hotel", distance: "900 m", rating: 4.5, price: 1550, amenities: ["AC", "Restaurant", "Airport Shuttle"] }
     ]
   },
 
@@ -288,8 +295,8 @@ export const DESTINATIONS = [
     history: "Commissioned by King Anantavarman Chodaganga Deva in the 12th century CE atop ancient sanctum foundations.",
     darshanTimings: "5:00 AM – 11:00 PM",
     stays: [
-      { name: "OYO Townhouse Sea Beach Puri", type: "OYO Townhouse", distance: "Beachfront 800 m to Mandir", rating: 4.8, price: 2450, amenities: ["Sea View", "AC", "Mahaprasad Delivery"] },
-      { name: "OYO Flagship Grand Road Puri", type: "OYO Flagship", distance: "400 m to Temple", rating: 4.6, price: 1750, amenities: ["AC", "WiFi", "Dining"] }
+      { name: "Sea Beach Puri", type: "Hotel", distance: "Beachfront 800 m to Mandir", rating: 4.8, price: 2450, amenities: ["Sea View", "AC", "Mahaprasad Delivery"] },
+      { name: "Grand Road Puri", type: "Hotel", distance: "400 m to Temple", rating: 4.6, price: 1750, amenities: ["AC", "WiFi", "Dining"] }
     ]
   },
   {
@@ -311,8 +318,8 @@ export const DESTINATIONS = [
     history: "Originally built by Vajranabha, great-grandson of Lord Krishna. Famed for its grand 52-yard sacred flag hoisted five times daily.",
     darshanTimings: "6:30 AM – 1:00 PM, 5:00 PM – 9:30 PM",
     stays: [
-      { name: "OYO Townhouse Gomti Ghat Dwarka", type: "OYO Townhouse", distance: "350 m to Mandir", rating: 4.7, price: 2200, amenities: ["Ghat View", "AC", "Satvik Food"] },
-      { name: "OYO Flagship Dwarkadhish Residency", type: "OYO Flagship", distance: "800 m", rating: 4.5, price: 1650, amenities: ["AC", "Parking", "WiFi"] }
+      { name: "Gomti Ghat Dwarka", type: "Hotel", distance: "350 m to Mandir", rating: 4.7, price: 2200, amenities: ["Ghat View", "AC", "Satvik Food"] },
+      { name: "Dwarkadhish Residency", type: "Hotel", distance: "800 m", rating: 4.5, price: 1650, amenities: ["AC", "Parking", "WiFi"] }
     ]
   },
   {
@@ -334,7 +341,7 @@ export const DESTINATIONS = [
     history: "Reconstructed by Sardar Vallabhbhai Patel after Indian independence in magnificent Kailash Mahameru Prasad style.",
     darshanTimings: "6:00 AM – 10:00 PM (Aarti at 7:00 AM, 12:00 PM, 7:00 PM)",
     stays: [
-      { name: "OYO Townhouse Somnath Sea Breeze", type: "OYO Townhouse", distance: "600 m to Temple", rating: 4.8, price: 2300, amenities: ["Sea View", "AC", "Pure Veg"] }
+      { name: "Somnath Sea Breeze", type: "Hotel", distance: "600 m to Temple", rating: 4.8, price: 2300, amenities: ["Sea View", "AC", "Pure Veg"] }
     ]
   },
   {
@@ -356,7 +363,7 @@ export const DESTINATIONS = [
     history: "Expanded by the Pandya and Jaffna kings in the 12th century with over 1,200 sculptured granite pillars.",
     darshanTimings: "5:00 AM – 1:00 PM, 3:00 PM – 9:00 PM",
     stays: [
-      { name: "OYO Townhouse Temple View Rameswaram", type: "OYO Townhouse", distance: "400 m to East Gate", rating: 4.7, price: 2150, amenities: ["Temple View", "AC", "WiFi"] }
+      { name: "Temple View Rameswaram", type: "Hotel", distance: "400 m to East Gate", rating: 4.7, price: 2150, amenities: ["Temple View", "AC", "WiFi"] }
     ]
   },
   {
@@ -378,7 +385,7 @@ export const DESTINATIONS = [
     history: "Rebuilt by King Naranarayana of the Koch Dynasty in 1565 CE with unique beehive-shaped shikhara.",
     darshanTimings: "5:30 AM – 1:00 PM, 2:30 PM – 8:00 PM",
     stays: [
-      { name: "OYO Townhouse Nilachal View Guwahati", type: "OYO Townhouse", distance: "1.2 km", rating: 4.7, price: 2100, amenities: ["Hill View", "AC", "WiFi"] }
+      { name: "Nilachal View Guwahati", type: "Hotel", distance: "1.2 km", rating: 4.7, price: 2100, amenities: ["Hill View", "AC", "WiFi"] }
     ]
   },
   {
@@ -400,7 +407,7 @@ export const DESTINATIONS = [
     history: "Founded in 1577 by Guru Ram Das Ji; gold plating added in 1830 by Maharaja Ranjit Singh. World's largest free community kitchen (Langar).",
     darshanTimings: "Open 24 Hours Daily",
     stays: [
-      { name: "OYO Townhouse Heritage Amritsar", type: "OYO Townhouse", distance: "600 m to Golden Temple", rating: 4.9, price: 2400, amenities: ["Temple Walk", "AC", "Buffet"] }
+      { name: "Heritage Amritsar", type: "Hotel", distance: "600 m to Golden Temple", rating: 4.9, price: 2400, amenities: ["Temple Walk", "AC", "Buffet"] }
     ]
   },
   {
@@ -422,7 +429,7 @@ export const DESTINATIONS = [
     history: "Holy manifestation of Mahakali, Mahalakshmi, and Mahasaraswati as natural rock Pindies in the sanctum cave.",
     darshanTimings: "5:00 AM – 12:00 PM, 4:00 PM – 10:00 PM (Aarti at Sunrise & Sunset)",
     stays: [
-      { name: "OYO Townhouse Katra Helipad Road", type: "OYO Townhouse", distance: "Near Ban Ganga Base", rating: 4.8, price: 2500, amenities: ["Heater", "Mountain View", "Satvik Food"] }
+      { name: "Katra Helipad Road", type: "Hotel", distance: "Near Ban Ganga Base", rating: 4.8, price: 2500, amenities: ["Heater", "Mountain View", "Satvik Food"] }
     ]
   },
   {
@@ -444,7 +451,7 @@ export const DESTINATIONS = [
     history: "Houses unique three-faced lingam representing Brahma, Vishnu, and Shiva. Present black stone temple built by Peshwa Balaji Baji Rao.",
     darshanTimings: "5:30 AM – 9:00 PM",
     stays: [
-      { name: "OYO Townhouse Trimbak Valley Stay", type: "OYO Townhouse", distance: "450 m to Mandir", rating: 4.7, price: 2150, amenities: ["Mountain View", "AC", "WiFi"] }
+      { name: "Trimbak Valley Stay", type: "Hotel", distance: "450 m to Mandir", rating: 4.7, price: 2150, amenities: ["Mountain View", "AC", "WiFi"] }
     ]
   },
 
@@ -468,8 +475,8 @@ export const DESTINATIONS = [
     history: "Originally consecrated by the Pandavas to seek Lord Shiva's blessings and restored in the 8th century CE by Adi Shankaracharya.",
     darshanTimings: "4:00 AM – 9:00 PM (Aarti at 7:00 PM)",
     stays: [
-      { name: "OYO Shiva Residency Gaurikund", type: "OYO Premium", distance: "Base Camp", rating: 4.8, price: 2800, amenities: ["Geyser", "Temple View", "Veg Dining"] },
-      { name: "OYO Townhouse Alpine Retreat", type: "OYO Townhouse", distance: "Helipad Zone", rating: 4.7, price: 2350, amenities: ["Heated Beds", "Free WiFi", "Power Backup"] }
+      { name: "Shiva Residency Gaurikund", type: "Hotel", distance: "Base Camp", rating: 4.8, price: 2800, amenities: ["Geyser", "Temple View", "Veg Dining"] },
+      { name: "Alpine Retreat", type: "Hotel", distance: "Helipad Zone", rating: 4.7, price: 2350, amenities: ["Heated Beds", "Free WiFi", "Power Backup"] }
     ]
   },
   {
@@ -491,7 +498,7 @@ export const DESTINATIONS = [
     history: "Adi Shankaracharya discovered the sacred Saligram idol in the Narad Kund and enshrined it in the 9th century CE.",
     darshanTimings: "4:30 AM – 9:00 PM",
     stays: [
-      { name: "OYO Alaknanda Alpine Inn", type: "OYO Rooms", distance: "800 m", rating: 4.6, price: 2200, amenities: ["Hot Water", "Alaknanda View", "Heater"] }
+      { name: "Alaknanda Alpine Inn", type: "Hotel", distance: "800 m", rating: 4.6, price: 2200, amenities: ["Hot Water", "Alaknanda View", "Heater"] }
     ]
   },
   {
@@ -513,7 +520,7 @@ export const DESTINATIONS = [
     history: "Revered as the hermitage of Sage Asit; the modern sanctum was built by Maharani Guleria of Jaipur in the 19th century.",
     darshanTimings: "6:00 AM – 8:00 PM",
     stays: [
-      { name: "OYO Mountain Bliss Inn", type: "OYO Rooms", distance: "2.1 km", rating: 4.6, price: 1899, amenities: ["Mountain View", "Hot Water", "Restaurant"] }
+      { name: "Mountain Bliss Inn", type: "Hotel", distance: "2.1 km", rating: 4.6, price: 1899, amenities: ["Mountain View", "Hot Water", "Restaurant"] }
     ]
   },
   {
@@ -535,7 +542,7 @@ export const DESTINATIONS = [
     history: "Built by Gorkha General Amar Singh Thapa in the 18th century, surrounded by majestic deodar forests.",
     darshanTimings: "6:15 AM – 9:30 PM",
     stays: [
-      { name: "OYO Himalayan Riverfront Lodge", type: "OYO Rooms", distance: "1.2 km", rating: 4.5, price: 1999, amenities: ["Riverfront", "Heater", "Satvik Food"] }
+      { name: "Himalayan Riverfront Lodge", type: "Hotel", distance: "1.2 km", rating: 4.5, price: 1999, amenities: ["Riverfront", "Heater", "Satvik Food"] }
     ]
   },
   {
@@ -557,7 +564,7 @@ export const DESTINATIONS = [
     history: "Historical time-keeping meridian of ancient India; reconstructed by Maratha rulers in the 18th century.",
     darshanTimings: "4:00 AM – 11:00 PM (Bhasma Aarti: 4:00 AM)",
     stays: [
-      { name: "OYO Townhouse Mahakal Corridor", type: "OYO Townhouse", distance: "300 m", rating: 4.8, price: 2400, amenities: ["Corridor Walk", "AC", "WiFi"] }
+      { name: "Mahakal Corridor", type: "Hotel", distance: "300 m", rating: 4.8, price: 2400, amenities: ["Corridor Walk", "AC", "WiFi"] }
     ]
   },
   {
@@ -579,7 +586,7 @@ export const DESTINATIONS = [
     history: "Associated with King Mandhata. Rebuilt across the Paramara dynasty and restored by Maharani Ahilyabai Holkar.",
     darshanTimings: "5:00 AM – 9:30 PM",
     stays: [
-      { name: "OYO Narmada Island Retreat", type: "OYO Rooms", distance: "600 m", rating: 4.5, price: 1600, amenities: ["River View", "Veg Food", "AC"] }
+      { name: "Narmada Island Retreat", type: "Hotel", distance: "600 m", rating: 4.5, price: 1600, amenities: ["River View", "Veg Food", "AC"] }
     ]
   },
   {
@@ -601,7 +608,7 @@ export const DESTINATIONS = [
     history: "Grandly patronized by the Cholas, Pandyas, and Vijayanagara Emperor Sri Krishnadevaraya.",
     darshanTimings: "3:00 AM – 11:30 PM",
     stays: [
-      { name: "OYO Townhouse Balaji Hillview", type: "OYO Townhouse", distance: "1.4 km", rating: 4.7, price: 2350, amenities: ["Hill View", "AC", "WiFi"] }
+      { name: "Balaji Hillview", type: "Hotel", distance: "1.4 km", rating: 4.7, price: 2350, amenities: ["Hill View", "AC", "WiFi"] }
     ]
   },
   {
@@ -623,7 +630,7 @@ export const DESTINATIONS = [
     history: "Mentioned in Sangam poetry; present gold-roofed towers were built by 10th-century Chola monarchs.",
     darshanTimings: "6:00 AM – 12:30 PM, 4:30 PM – 10:00 PM",
     stays: [
-      { name: "OYO Golden Gopuram Residency", type: "OYO Flagship", distance: "500 m", rating: 4.5, price: 1400, amenities: ["Near Temple", "AC", "WiFi"] }
+      { name: "Golden Gopuram Residency", type: "Hotel", distance: "500 m", rating: 4.5, price: 1400, amenities: ["Near Temple", "AC", "WiFi"] }
     ]
   },
 
@@ -647,8 +654,8 @@ export const DESTINATIONS = [
     history: "Named after Sage Manu who recreated human civilization here after the Great Deluge according to Hindu lore.",
     darshanTimings: "Scenic valley open year-round",
     stays: [
-      { name: "OYO Home Pine Forest View Cottage", type: "OYO Home", distance: "1.5 km to Mall Rd", rating: 4.8, price: 2499, amenities: ["Balcony View", "Bonfire", "Heater"] },
-      { name: "OYO Townhouse Apple Valley Resort", type: "OYO Townhouse", distance: "Solang Road", rating: 4.7, price: 2999, amenities: ["Spa", "Mountain View", "Buffet"] }
+      { name: "Pine Forest View Cottage", type: "Homestay", distance: "1.5 km to Mall Rd", rating: 4.8, price: 2499, amenities: ["Balcony View", "Bonfire", "Heater"] },
+      { name: "Apple Valley Resort", type: "Hotel", distance: "Solang Road", rating: 4.7, price: 2999, amenities: ["Spa", "Mountain View", "Buffet"] }
     ]
   },
   {
@@ -670,7 +677,7 @@ export const DESTINATIONS = [
     history: "Declared British India's summer capital in 1864, connected by the UNESCO Kalka-Shimla Toy Train.",
     darshanTimings: "Open year-round",
     stays: [
-      { name: "OYO Flagship Mall Road Shimla", type: "OYO Flagship", distance: "300 m to Ridge", rating: 4.6, price: 2199, amenities: ["City Center", "Heater", "WiFi"] }
+      { name: "Mall Road Shimla", type: "Hotel", distance: "300 m to Ridge", rating: 4.6, price: 2199, amenities: ["City Center", "Heater", "WiFi"] }
     ]
   },
   {
@@ -692,7 +699,7 @@ export const DESTINATIONS = [
     history: "Ancient land of penance for sages and Lord Rama; world-famous hub for yoga, ashrams, and adventure rafting.",
     darshanTimings: "Ganga Aarti at Triveni Ghat: 6:00 PM daily",
     stays: [
-      { name: "OYO Townhouse Ganga Riverfront", type: "OYO Townhouse", distance: "Tapovan", rating: 4.8, price: 2250, amenities: ["Riverfront", "Yoga Deck", "Cafe"] }
+      { name: "Ganga Riverfront", type: "Hotel", distance: "Tapovan", rating: 4.8, price: 2250, amenities: ["Riverfront", "Yoga Deck", "Cafe"] }
     ]
   },
   {
@@ -714,7 +721,7 @@ export const DESTINATIONS = [
     history: "Developed by Scottish tea planters in the late 19th century into one of Asia's most picturesque hill retreats.",
     darshanTimings: "Open year-round",
     stays: [
-      { name: "OYO Home Misty Hills Tea Villa", type: "OYO Home", distance: "Tea Garden View", rating: 4.8, price: 2350, amenities: ["Tea Estate View", "Campfire", "Balcony"] }
+      { name: "Misty Hills Tea Villa", type: "Homestay", distance: "Tea Garden View", rating: 4.8, price: 2350, amenities: ["Tea Estate View", "Campfire", "Balcony"] }
     ]
   },
   {
@@ -736,7 +743,7 @@ export const DESTINATIONS = [
     history: "Founded by John Sullivan in 1821 as the summer capital of the Madras Presidency.",
     darshanTimings: "Open year-round",
     stays: [
-      { name: "OYO Townhouse Nilgiri Pine Resort", type: "OYO Townhouse", distance: "1.0 km to Lake", rating: 4.7, price: 2199, amenities: ["Fireplace", "Garden View", "WiFi"] }
+      { name: "Nilgiri Pine Resort", type: "Hotel", distance: "1.0 km to Lake", rating: 4.7, price: 2199, amenities: ["Fireplace", "Garden View", "WiFi"] }
     ]
   },
 
@@ -760,7 +767,7 @@ export const DESTINATIONS = [
     history: "Traditional shepherd trail transformed into India's most loved beginner-friendly Himalayan ridge trek.",
     darshanTimings: "Day trek (start 7:00 AM from McLeodGanj)",
     stays: [
-      { name: "OYO Townhouse McLeodGanj Base", type: "OYO Townhouse", distance: "Trail Base 1.0 km", rating: 4.7, price: 2100, amenities: ["Trail Access", "Cafe", "WiFi"] }
+      { name: "McLeodGanj Base", type: "Hotel", distance: "Trail Base 1.0 km", rating: 4.7, price: 2100, amenities: ["Trail Access", "Cafe", "WiFi"] }
     ]
   },
   {
@@ -782,7 +789,7 @@ export const DESTINATIONS = [
     history: "Discovered by British mountaineer Frank Smythe in 1931 and designated a UNESCO World Heritage site.",
     darshanTimings: "Open 7:00 AM – 2:00 PM (July–Oct only)",
     stays: [
-      { name: "OYO Govindghat Base Lodge", type: "OYO Rooms", distance: "Trek Starting Point", rating: 4.4, price: 1650, amenities: ["Hot Water", "Luggage Storage", "Dining"] }
+      { name: "Govindghat Base Lodge", type: "Hotel", distance: "Trek Starting Point", rating: 4.4, price: 1650, amenities: ["Hot Water", "Luggage Storage", "Dining"] }
     ]
   },
 
@@ -806,7 +813,7 @@ export const DESTINATIONS = [
     history: "Founded in 1336 CE by Harihara and Bukka, once the world's second-largest medieval city after Beijing.",
     darshanTimings: "6:00 AM – 6:00 PM",
     stays: [
-      { name: "OYO Townhouse Heritage Hampi", type: "OYO Townhouse", distance: "2.3 km", rating: 4.7, price: 2150, amenities: ["Swimming Pool", "AC", "Cycle Rental"] }
+      { name: "Heritage Hampi", type: "Hotel", distance: "2.3 km", rating: 4.7, price: 2150, amenities: ["Swimming Pool", "AC", "Cycle Rental"] }
     ]
   },
   {
@@ -828,7 +835,7 @@ export const DESTINATIONS = [
     history: "Commissioned by Rao Jodha in 1459; houses seven grand gates, palatial mahals, and royal Rathore armories.",
     darshanTimings: "9:00 AM – 5:00 PM",
     stays: [
-      { name: "OYO Flagship Blue City Fort View", type: "OYO Flagship", distance: "600 m", rating: 4.7, price: 1750, amenities: ["Fort Rooftop View", "AC", "WiFi"] }
+      { name: "Blue City Fort View", type: "Hotel", distance: "600 m", rating: 4.7, price: 1750, amenities: ["Fort Rooftop View", "AC", "WiFi"] }
     ]
   },
   {
@@ -850,7 +857,7 @@ export const DESTINATIONS = [
     history: "Commissioned by the great Emperor Raja Raja Chola I, completed in 1010 CE without using binding mortar.",
     darshanTimings: "6:00 AM – 12:30 PM, 4:00 PM – 8:30 PM",
     stays: [
-      { name: "OYO Townhouse Royal Thanjavur", type: "OYO Townhouse", distance: "1.2 km", rating: 4.6, price: 1850, amenities: ["AC", "Breakfast", "WiFi"] }
+      { name: "Royal Thanjavur", type: "Hotel", distance: "1.2 km", rating: 4.6, price: 1850, amenities: ["AC", "Breakfast", "WiFi"] }
     ]
   },
   {
@@ -872,7 +879,7 @@ export const DESTINATIONS = [
     history: "Established during the Gupta Empire in the 5th century CE; patronized by King Harshavardhana and Pala monarchs.",
     darshanTimings: "9:00 AM – 5:00 PM",
     stays: [
-      { name: "OYO Nalanda Heritage Residency", type: "OYO Rooms", distance: "1.0 km to Ruins", rating: 4.5, price: 1700, amenities: ["Garden View", "AC", "WiFi"] }
+      { name: "Nalanda Heritage Residency", type: "Hotel", distance: "1.0 km to Ruins", rating: 4.5, price: 1700, amenities: ["Garden View", "AC", "WiFi"] }
     ]
   },
 
@@ -896,7 +903,7 @@ export const DESTINATIONS = [
     history: "Established in 1936 as Hailey National Park and later renamed in honour of legendary author and naturalist Jim Corbett.",
     darshanTimings: "Morning Safari: 6:00 AM | Evening Safari: 2:30 PM",
     stays: [
-      { name: "OYO Wilderness Eco Resort Corbett", type: "OYO Premium", distance: "Dhikala Gate 3 km", rating: 4.8, price: 2800, amenities: ["Jungle View", "Pool", "Safari Booking"] }
+      { name: "Wilderness Eco Resort Corbett", type: "Hotel", distance: "Dhikala Gate 3 km", rating: 4.8, price: 2800, amenities: ["Jungle View", "Pool", "Safari Booking"] }
     ]
   },
   {
@@ -918,7 +925,7 @@ export const DESTINATIONS = [
     history: "Integral part of the Nilgiri Biosphere Reserve; rich in Neolithic Edakkal rock engravings dating to 6000 BCE.",
     darshanTimings: "Safari: 7:00 AM – 10:00 AM, 3:00 PM – 5:00 PM",
     stays: [
-      { name: "OYO Home Rainforest Plantation Stay", type: "OYO Home", distance: "Sanctuary Border", rating: 4.7, price: 2200, amenities: ["Coffee Estate", "Treehouse", "Campfire"] }
+      { name: "Rainforest Plantation Stay", type: "Homestay", distance: "Sanctuary Border", rating: 4.7, price: 2200, amenities: ["Coffee Estate", "Treehouse", "Campfire"] }
     ]
   }
 ];

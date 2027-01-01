@@ -1,75 +1,32 @@
-# BharatDarshnam 2.0 🕉️🏔️
+# BharatDarshnam 2.0
 
-> **India's Cultural, Spiritual & Alpine Discovery Engine**  
-> A Next-Gen React, Tailwind CSS, Lucide & Leaflet interactive travel intelligence platform.
+An independent travel discovery prototype. Explore 35 destinations across India on a map, preview seven circuits and find sample stays near a place.
 
----
+## Run locally
 
-## 🌟 What's New in BharatDarshnam 2.0
+With a recent Node.js installation, run this from the repository root.
 
-1. **Brand Modernization**:
-   - Clean, luxury dark/light glassmorphic UI.
-   - Removed all clutter and badges from the navigation bar for an enterprise-grade experience.
-
-2. **Expanded Categories**:
-   - 🕉️ **Spiritual & Mandir**: Kedarnath, Kashi Vishwanath, Yamunotri, Gangotri, Badrinath, Mahakaleshwar, Omkareshwar, Tirupati, Chidambaram.
-   - 🏔️ **Hills & Mountains**: Manali, Shimla, Rishikesh, Munnar, Ooty Nilgiris.
-   - 🥾 **Trekking & Himalayan Trails**: Triund Ridge, Valley of Flowers.
-   - 🏰 **Forts & UNESCO Heritage**: Hampi, Mehrangarh Fort Jodhpur, Brihadeeswarar Temple Thanjavur.
-   - 🌿 **Nature & Wildlife**: Jim Corbett National Park, Wayanad Wildlife Sanctuary.
-
-3. **Interactive Pre-Mapped Yatra Circuits**:
-   - Uttarakhand Himalayan Char Dham Circuit (1,450 km)
-   - Sacred Northern 12 Jyotirlinga Trail (1,820 km)
-   - Himachal Alpine Valley Loop (920 km)
-   - Great Living Chola Temples Trail (430 km)
-   - Western Ghats Mist & Tea Trail (650 km)
-
-4. **Dedicated Verified Stays & Hotel Hub**:
-   - Proximity-based stay recommendations (OYO Townhouse, OYO Flagship, OYO Home, and Boutique Ashrams).
-   - Amenity tags (Temple View, Geyser, Satvik Dining, AC, WiFi).
-   - Multi-OTA links (Booking.com, MakeMyTrip, RedBus transit).
-
-5. **AI Pilgrimage & Mountain Itinerary Planner**:
-   - Dynamic day-by-day generator with origin city, route duration, stay budget calculation, and confetti celebration.
-
-6. **1-Minute Audio Guide**:
-   - Native Web Speech synthesis narration with speed controls (0.8x, 1.0x, 1.2x) and visual waveform.
-
-7. **Live GPS Road Distance**:
-   - Real-time road routing via OSRM with 1-click Google Maps turn-by-turn navigation.
-
-8. **Wishlist / Saved Places**:
-   - LocalStorage backed bucket list for travelers.
-
----
-
-## 🚀 Quick Setup & Run Locally
-
-```bash
-# 1. Enter the project directory
-cd indiadarshnam-app
-
-# 2. Install dependencies
-npm install
-
-# 3. Start development server
-npm run dev
-
-# 4. Build for production (GitHub Pages / Vercel / Netlify)
-npm run build
+```sh
+node serve.js
 ```
 
----
+Visit [the local preview](http://127.0.0.1:5173). Use Ctrl+C to stop. No package installation is needed. `npm run dev` starts the same server.
 
-## 📦 Push to Your GitHub Repo (`indiadarshnam2.0`)
+Run `npm run build` to copy the static site into `dist/`. Serve that folder over HTTP or HTTPS. Keep the directory layout intact for image, icon and module paths.
 
-```bash
-cd indiadarshnam-app
-git init
-git remote add origin https://github.com/devesh-tiw/indiadarshnam2.0.git
-git add .
-git commit -m "feat: launch BharatDarshnam 2.0 with React, Tailwind, Circuits, Stays, and AI Planner"
-git branch -M main
-git push -u origin main
-```
+## Demo
+
+1. Choose a photo pin or a destination card. Explore its history, listen to the guide, or open nearby stays.
+2. Save a place and pan the map. Use **Search this area**, a category, or the era and nightly budget filters to narrow results.
+3. Choose **Circuits** to see a route. **Plan a trip** creates a sample schedule and estimates accommodation costs.
+4. On mobile, switch between list and map views. Select the BharatDarshnam logo to clear filters.
+
+Hotel names, prices, ratings, route lines and travel information are illustrative. The buttons link out to search services. This prototype has no live hotel inventory, booking integration or AI backend.
+
+## Source
+
+The active interface uses `index.html`, `style.css` and native JavaScript modules in `js/`. Edit places and circuits in `src/data/destinations.js`. Local photographs are in `public/images/`. Browser storage keeps favorites and theme settings. Earlier React components and dependency declarations remain for reference and are excluded from the static export.
+
+Leaflet, Lucide icons, Manrope and the Natural Earth land outline from world-atlas are included under `vendor/` with licenses. Online map tiles come from OpenStreetMap. Directions use browser location and the public OSRM routing service. Audio requires a browser voice. Use HTTPS or localhost for location and clipboard access.
+
+Before a production launch, arrange appropriate map and routing services, confirm branding and travel data, and connect verified hotel inventory.
