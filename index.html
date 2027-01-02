@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>BharatDarshnam · Discover India</title>
+    <title>Bharat Darshnam · Discover India</title>
     <link rel="stylesheet" href="./vendor/leaflet.css" />
     <link rel="stylesheet" href="./style.css" />
     <script src="./vendor/leaflet.js" defer></script>
@@ -13,15 +13,15 @@
     <main>
       <section id="map" aria-label="Interactive destination map"></section>
       <header class="glass">
-        <button class="brand" data-action="home" aria-label="BharatDarshnam home">
-          <i data-icon="compass"></i><strong>Bharat<span>Darshnam</span></strong>
+        <button class="brand" data-action="home" aria-label="Bharat Darshnam home">
+          <i data-icon="compass"></i><strong>Bharat <span>Darshnam</span></strong>
         </button>
         <label class="search"
           ><i data-icon="search"></i
           ><input
             id="query"
             type="search"
-            placeholder="Search places, states or experiences"
+            placeholder="Search cities, ghats, hills or landmarks"
             aria-label="Search destinations"
         /></label>
         <nav>
@@ -49,11 +49,13 @@
               <i data-icon="chevron-right"></i>
             </button>
           </div>
+          <div id="context"></div>
           <div id="cards"></div>
         </div>
         <div id="detail" hidden></div>
       </aside>
       <div class="map-actions">
+        <button class="glass" data-action="near"><i data-icon="locate-fixed"></i>Near me</button>
         <button class="glass" data-action="circuits">
           <i data-icon="route"></i>Circuits<i data-icon="chevron-right"></i>
         </button>

@@ -1,15 +1,19 @@
 export const $ = (selector) => document.querySelector(selector)
 export const icon = (name) => `<svg aria-hidden="true"><use href="./vendor/icons.svg#${name}"/></svg>`
 export const money = (n) => '₹' + n.toLocaleString('en-IN')
-export const price = (site) => Math.min(...site.stays.map((s) => s.price))
+export const price = (site) =>
+  site.stays?.length ? Math.min(...site.stays.map((s) => s.price)) : Infinity
 export const photo = (site) => './public' + site.image
 export const categories = {
   all: ['All', 'compass'],
+  ghat: ['Ghats', 'map-pin'],
   mountain: ['Hills', 'mountain'],
   spiritual: ['Spiritual', 'church'],
   heritage: ['Heritage', 'landmark'],
   trek: ['Treks', 'footprints'],
-  wildlife: ['Wildlife', 'trees'],
+  wildlife: ['Nature', 'trees'],
+  water: ['Water', 'compass'],
+  sight: ['Sights', 'map-pin'],
 }
 const names = [
   'Ayodhya',
