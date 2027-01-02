@@ -1,6 +1,7 @@
 import { DESTINATIONS, CIRCUITS } from '../src/data/destinations.js'
 import { $, icon, categories, money, price, photo, place, notify, locate } from './ui.js'
 import * as atlas from './map.js'
+import { createJourney } from './journey.js'
 import { budgetDialog, estimate, breakdown } from './budget.js'
 
 const featured = [201, 105, 401, 204, 103, 402, 501, 115, 119, 117, 61, 110]
@@ -10,6 +11,7 @@ const sites = [
 const byId = (id) => sites.find((s) => s.id === Number(id))
 const dialog = $('dialog')
 const query = $('#query')
+const journey = createJourney(sites, () => render(), planner)
 const defaults = {
   category: 'all',
   year: 2026,
@@ -68,7 +70,9 @@ function card(s) {
 }
 function expand(value) {
   document.body.classList.toggle('expanded', value)
-  $('#mobile').innerHTML = value ? icon('map') + 'Map' : icon('list') + (current ? 'Details' : 'List')
+  $('#mobile').innerHTML = value
+    ? icon('map') + 'Map'
+    : icon('list') + (journey.active ? 'Trip' : current ? 'Details' : 'List')
 }
 function back() {
   current = null
@@ -93,6 +97,7 @@ function candidates() {
   )
 }
 function render(animate = true) {
+  journey.close()
   back()
   const f = filters
   const term = query.value.trim()
@@ -149,6 +154,7 @@ function select(s) {
     <span class="caption"><strong>${place(s)}</strong><small>${icon('map-pin')}${s.state}</small></span></div>
     <div class="info"><h2>${s.title}</h2>${filters.trip ? breakdown(s, filters.trip) : ''}<p>${s.desc}</p>
     <div class="row"><button data-action="audio">${icon('headphones')}Listen</button><button data-action="route">${icon('navigation')}Directions</button></div>
+    <div class="row"><button data-action="plan">${icon('route')}Add to journey</button></div>
     <p><b>Best time</b> · ${s.bestTime}<br><b>Elevation</b> · ${s.altitude}</p>
     <details><summary>History & visiting hours</summary><p>${s.history}</p><p>${s.darshanTimings}</p></details></div>
     <div class="sticky"><button class="primary" data-action="stays" data-id="${s.id}">Nearby stays from ${money(price(s))} ${icon('arrow-right')}</button></div>`
@@ -323,6 +329,7 @@ query.oninput = () => {
   render(false)
 }
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !dialog.open && journey.active) return render()
   if (e.key === 'Escape' && !dialog.open && current) {
     back()
     atlas.fit()
@@ -408,7 +415,12 @@ document.addEventListener('click', async (e) => {
       expand(!document.body.classList.contains('expanded'))
       break
     case 'plan':
-      planner()
+      if (!journey.active) {
+        const start = current
+        back()
+        journey.open(start, filters.trip)
+      }
+      expand(false)
       break
     case 'route':
       directions()
@@ -433,3 +445,15 @@ document.addEventListener('click', async (e) => {
 })
 expand(false)
 render(false)
+function loadJourney() {
+  if (location.hash.startsWith('#trip=')) {
+    back()
+    if (!journey.load(location.hash)) {
+      notify('Invalid trip link. Check the stops and try again.')
+      render()
+    }
+    expand(false)
+  }
+}
+window.addEventListener('hashchange', loadJourney)
+loadJourney()

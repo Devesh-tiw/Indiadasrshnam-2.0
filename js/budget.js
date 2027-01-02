@@ -1,6 +1,6 @@
 import { $, money, price } from './ui.js'
 
-const origins = {
+export const origins = {
   Delhi: [28.61, 77.21],
   Mumbai: [19.08, 72.88],
   Bengaluru: [12.97, 77.59],
