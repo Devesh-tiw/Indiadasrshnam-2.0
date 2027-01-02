@@ -31,7 +31,7 @@ Each estimate covers one traveler visiting one destination. It adds the cheapest
 
 ## Source
 
-The active interface uses `index.html`, `style.css` and native JavaScript modules in `js/`. Edit places and circuits in `src/data/destinations.js`. Local photographs are in `public/images/`. Browser storage keeps favorites and theme settings. Earlier React components and dependency declarations remain for reference and are excluded from the static export.
+The active interface uses `index.html`, `style.css` and native JavaScript modules in `js/`. Edit places and circuits in `src/data/destinations.js`. Local photographs are in `public/images/`. Browser storage keeps favorites and theme settings. The static site requires no package installation. The optional preview and export scripts use only built-in Node modules.
 
 Leaflet, Lucide icons, Manrope and the Natural Earth land outline from world-atlas are included under `vendor/` with licenses. Online map tiles come from OpenStreetMap. Directions use browser location and the public OSRM routing service. Audio requires a browser voice. Use HTTPS or localhost for location and clipboard access.
 
