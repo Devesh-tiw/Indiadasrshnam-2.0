@@ -310,6 +310,61 @@ aside {
 .tabs {
   margin: 15px 10px 16px 17px;
 }
+#trip-budget {
+  margin-left: auto;
+  padding: 8px 10px;
+  gap: 5px;
+  background: var(--chip);
+  border: 1px solid var(--rim);
+  font-size: 12px;
+}
+#trip-budget[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+#trip-form .row {
+  align-items: flex-end;
+}
+#trip-form p,
+.costs {
+  font-size: 13px;
+}
+#trip-form output,
+.costs {
+  display: block;
+  padding: 14px;
+  margin-top: 16px;
+  border-radius: 16px;
+  background: var(--wash);
+}
+#clear-trip {
+  width: 100%;
+}
+.costs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 12px 0;
+}
+.costs div:last-of-type {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.costs small {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 410px), (min-width: 761px) and (max-width: 1360px) {
+  #browse h1 {
+    font-size: 21px;
+  }
+  #trip-budget svg {
+    display: none;
+  }
+  #trip-budget {
+    padding: 8px;
+  }
+}
 .tabs > button {
   width: 28px;
   flex: none;
@@ -795,7 +850,8 @@ option {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  body, body.dark {
+  body,
+  body.dark {
     --panel: var(--bg);
     --glass: var(--bg);
     --price-bar: var(--bg);
@@ -982,4 +1038,114 @@ option {
 #map .pin img {
   width: 28px !important;
   height: 28px !important;
+}
+
+/* Journey editor and day-by-day route */
+.planning .map-actions {
+  display: none;
+}
+#journey {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 18px;
+}
+#journey h2 {
+  font-size: 21px;
+}
+#journey p {
+  margin: 12px 0;
+  font-size: 13px;
+}
+#journey small {
+  display: block;
+  margin-top: 8px;
+}
+#journey button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+#journey [data-step='circuits'],
+.journey-day button {
+  color: var(--price-link);
+  font-size: 12px;
+}
+#journey ol {
+  padding: 0;
+  margin: 12px 0;
+}
+#journey li {
+  display: flex;
+  align-items: center;
+  background: var(--chip);
+  border: 1px solid var(--rim);
+  border-radius: 15px;
+  margin-bottom: 6px;
+  padding: 6px;
+}
+#journey li strong {
+  flex: 1;
+  font-size: 13px;
+  margin-left: 8px;
+}
+#journey li img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+#journey li button {
+  width: 33px;
+  height: 35px;
+  font-size: 18px;
+  margin: 0;
+}
+#journey li button:enabled:hover {
+  background: var(--wash);
+}
+#journey input {
+  width: 100%;
+  height: 42px;
+  display: block;
+  margin-top: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+#journey .row {
+  align-items: flex-end;
+  font-size: 13px;
+}
+#journey select {
+  background-color: var(--bg);
+}
+#journey [name='destination'] {
+  font-weight: 800;
+  color: var(--price-link);
+}
+#journey [data-step='share'] {
+  margin: 12px 0;
+  width: 100%;
+}
+#share-status {
+  font-size: 12px;
+}
+.journey-day {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.pin.waypoint span {
+  background: #dc1830;
+  color: white;
+}
+.pin.waypoint span:after {
+  color: #dc1830;
+}
+@media (max-width: 760px) {
+  .expanded #journey {
+    padding-bottom: 80px;
+  }
 }

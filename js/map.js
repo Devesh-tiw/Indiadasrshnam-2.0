@@ -89,7 +89,7 @@ export function bounds() {
   const bottomRight = [innerWidth, narrow.matches ? innerHeight * 0.58 : innerHeight]
   return L.latLngBounds(map.containerPointToLatLng(topLeft), map.containerPointToLatLng(bottomRight))
 }
-export function display(sites, circuit, onSelect, animate = true) {
+export function display(sites, circuit, onSelect, animate = true, keepView = false) {
   selected = null
   $('#area').hidden = true
   markers.clearLayers()
@@ -115,7 +115,39 @@ export function display(sites, circuit, onSelect, animate = true) {
     return { marker, site }
   })
   layout()
-  fit(animate)
+  if (!keepView) fit(animate)
+}
+export function journeyMap(sites, stops, origin, route, onAdd, keepView) {
+  const points = [origin, ...stops.map(coords), origin]
+  display([...stops, ...sites.filter((s) => !stops.includes(s))], null, onAdd, false, true)
+  path = route || points
+  if (stops.length) {
+    L.polyline(path, { weight: 8, color: 'white', opacity: 0.85, interactive: false }).addTo(lines)
+    L.polyline(path, {
+      weight: 4,
+      color: '#e51c32',
+      dashArray: route ? null : '6 9',
+      interactive: false,
+    }).addTo(lines)
+  }
+  L.circleMarker(origin, {
+    radius: 7,
+    color: 'white',
+    fillColor: '#1668dd',
+    fillOpacity: 1,
+    interactive: false,
+  }).addTo(lines)
+  pins.slice(0, stops.length).forEach(({ marker }, i) => {
+    const el = marker.getElement()
+    el.classList.add('waypoint')
+    el.querySelector('span').prepend(i + 1 + ' · ')
+  })
+  if (route) {
+    const [tl, br] = padding()
+    map
+      .stop()
+      .fitBounds(route, { paddingTopLeft: tl, paddingBottomRight: br, maxZoom: 10, animate: false })
+  } else if (!keepView) fit(false)
 }
 export function focusSite(site) {
   selected = site?.id

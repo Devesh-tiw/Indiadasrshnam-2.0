@@ -1,6 +1,8 @@
 import { DESTINATIONS, CIRCUITS } from '../src/data/destinations.js'
 import { $, icon, categories, money, price, photo, place, notify, locate } from './ui.js'
 import * as atlas from './map.js'
+import { createJourney } from './journey.js'
+import { budgetDialog, estimate, breakdown } from './budget.js'
 
 const featured = [201, 105, 401, 204, 103, 402, 501, 115, 119, 117, 61, 110]
 const sites = [
@@ -9,10 +11,12 @@ const sites = [
 const byId = (id) => sites.find((s) => s.id === Number(id))
 const dialog = $('dialog')
 const query = $('#query')
+const journey = createJourney(sites, () => render(), planner)
 const defaults = {
   category: 'all',
   year: 2026,
   budget: Infinity,
+  trip: null,
   saved: false,
   circuit: null,
   area: null,
@@ -50,6 +54,10 @@ function syncSaved() {
     .forEach((b) => b.setAttribute('aria-pressed', saved.has(+b.dataset.id)))
 }
 function card(s) {
+  const trip = filters.trip
+  const rate = trip
+    ? `Est. <b>${money(estimate(s, trip).total)}</b> / trip`
+    : `Stays from <b>${money(price(s))}</b> / night`
   return `<article data-site="${s.id}">
     <button class="cover" data-action="select" data-id="${s.id}">
       <img src="${photo(s)}" alt="">
@@ -57,12 +65,14 @@ function card(s) {
       <span class="caption"><strong>${place(s)}</strong><small>${icon('map-pin')}${s.state}</small></span>
       <span class="rating">${icon('star')}${s.rating.toFixed(1)}</span>
     </button>${heart(s)}
-    <button class="deal" data-action="stays" data-id="${s.id}">${icon('bed-double')}<span>Stays from <b>${money(price(s))}</b> / night</span><em>View stays ${icon('arrow-right')}</em></button>
+    <button class="deal" data-action="${trip ? 'cost' : 'stays'}" data-id="${s.id}">${icon(trip ? 'banknote' : 'bed-double')}<span>${rate}</span><em>${trip ? 'Breakdown' : 'View stays'} ${icon('arrow-right')}</em></button>
   </article>`
 }
 function expand(value) {
   document.body.classList.toggle('expanded', value)
-  $('#mobile').innerHTML = value ? icon('map') + 'Map' : icon('list') + (current ? 'Details' : 'List')
+  $('#mobile').innerHTML = value
+    ? icon('map') + 'Map'
+    : icon('list') + (journey.active ? 'Trip' : current ? 'Details' : 'List')
 }
 function back() {
   current = null
@@ -72,12 +82,11 @@ function back() {
   $('#detail').replaceChildren()
   atlas.focusSite(null)
 }
-function render(animate = true) {
-  back()
+function candidates() {
   const f = filters
   const term = query.value.trim().toLowerCase()
   const source = f.circuit ? f.circuit.sites.map(byId) : sites
-  visible = source.filter(
+  return source.filter(
     (s) =>
       (!f.saved || saved.has(s.id)) &&
       (!f.area || f.area.contains([s.lat, s.lng])) &&
@@ -86,13 +95,30 @@ function render(animate = true) {
       price(s) <= f.budget &&
       [s.title, s.state, place(s), ...s.tags].some((v) => v.toLowerCase().includes(term)),
   )
+}
+function render(animate = true) {
+  journey.close()
+  back()
+  const f = filters
+  const term = query.value.trim()
+  visible = candidates()
+  if (f.trip) {
+    const cost = (s) => estimate(s, f.trip).total
+    visible = visible.filter((s) => cost(s) <= f.trip.limit)
+    if (!f.circuit) visible.sort((a, b) => cost(a) - cost(b))
+  }
+  $('#trip-budget').setAttribute('aria-pressed', Boolean(f.trip))
   const limited = f.year < 2026 || isFinite(f.budget)
   $('h1').textContent = f.circuit?.badge || (f.saved ? 'Saved places' : 'Discover India')
   $('.heading [data-action=filters]').classList.toggle('active', limited)
   $('#count').innerHTML =
     `${visible.length} destination${visible.length === 1 ? '' : 's'}` +
-    (f.circuit ? ` · ${f.circuit.distance} · ${f.circuit.duration}` : ' · Sample stay prices') +
-    (limited || f.area || term || f.saved || f.circuit || f.category !== 'all'
+    (f.trip
+      ? ` · ${f.trip.days} days · ${money(f.trip.limit)}`
+      : f.circuit
+        ? ` · ${f.circuit.distance} · ${f.circuit.duration}`
+        : ' · Sample stay prices') +
+    (f.trip || limited || f.area || term || f.saved || f.circuit || f.category !== 'all'
       ? ' <button data-action="home">Reset</button>'
       : '')
   $('#categories').innerHTML = Object.entries(categories)
@@ -126,8 +152,9 @@ function select(s) {
   detail.innerHTML = `<div class="hero"><img src="${photo(s)}" alt="${s.title}">
     <button data-action="back" class="round" title="Back to destinations">${icon('arrow-left')}</button>${heart(s)}
     <span class="caption"><strong>${place(s)}</strong><small>${icon('map-pin')}${s.state}</small></span></div>
-    <div class="info"><h2>${s.title}</h2><p>${s.desc}</p>
+    <div class="info"><h2>${s.title}</h2>${filters.trip ? breakdown(s, filters.trip) : ''}<p>${s.desc}</p>
     <div class="row"><button data-action="audio">${icon('headphones')}Listen</button><button data-action="route">${icon('navigation')}Directions</button></div>
+    <div class="row"><button data-action="plan">${icon('route')}Add to journey</button></div>
     <p><b>Best time</b> · ${s.bestTime}<br><b>Elevation</b> · ${s.altitude}</p>
     <details><summary>History & visiting hours</summary><p>${s.history}</p><p>${s.darshanTimings}</p></details></div>
     <div class="sticky"><button class="primary" data-action="stays" data-id="${s.id}">Nearby stays from ${money(price(s))} ${icon('arrow-right')}</button></div>`
@@ -150,7 +177,7 @@ function stays(s) {
           (h) => `<section class="hotel">
     <h3>${h.name}</h3><small>★ ${h.rating} · ${h.distance}</small>
     <p>${h.amenities.join(' · ')}</p>
-    <b>${money(h.price)} / night</b></section>`,
+    <b>${money(h.price)} / night</b>${filters.trip ? `<small>Trip estimate ${money(estimate(s, filters.trip, h.price).total)} · ${estimate(s, filters.trip, h.price).total > filters.trip.limit ? 'Over budget' : 'Within budget'}</small>` : ''}</section>`,
         )
         .join('') +
       `<a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=hotels%20near%20${q}">Find hotels on Google Maps ${icon('arrow-right')}</a>` +
@@ -302,6 +329,7 @@ query.oninput = () => {
   render(false)
 }
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !dialog.open && journey.active) return render()
   if (e.key === 'Escape' && !dialog.open && current) {
     back()
     atlas.fit()
@@ -355,6 +383,20 @@ document.addEventListener('click', async (e) => {
     case 'stays':
       stays(byId(id))
       break
+    case 'budget':
+      budgetDialog(modal, filters.trip, candidates(), (trip) => {
+        filters.trip = trip
+        dialog.close()
+        render()
+      })
+      break
+    case 'cost':
+      modal(
+        place(byId(id)),
+        breakdown(byId(id), filters.trip) +
+          `<div class="row"><button data-action="budget">Edit budget</button><button class="primary" data-action="stays" data-id="${id}">View stays</button></div>`,
+      )
+      break
     case 'filters':
       filterDialog()
       break
@@ -373,7 +415,12 @@ document.addEventListener('click', async (e) => {
       expand(!document.body.classList.contains('expanded'))
       break
     case 'plan':
-      planner()
+      if (!journey.active) {
+        const start = current
+        back()
+        journey.open(start, filters.trip)
+      }
+      expand(false)
       break
     case 'route':
       directions()
@@ -398,3 +445,15 @@ document.addEventListener('click', async (e) => {
 })
 expand(false)
 render(false)
+function loadJourney() {
+  if (location.hash.startsWith('#trip=')) {
+    back()
+    if (!journey.load(location.hash)) {
+      notify('Invalid trip link. Check the stops and try again.')
+      render()
+    }
+    expand(false)
+  }
+}
+window.addEventListener('hashchange', loadJourney)
+loadJourney()
