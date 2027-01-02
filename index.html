@@ -1,18 +1,81 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BharatDarshnam 2.0 — India's Cultural & Mountain Discovery Engine</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>BharatDarshnam · Discover India</title>
+    <link rel="stylesheet" href="./vendor/leaflet.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./vendor/leaflet.js" defer></script>
+    <script type="module" src="./js/app.js"></script>
   </head>
-  <body class="bg-[#0a0d14] text-slate-100 overflow-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+    <main>
+      <section id="map" aria-label="Interactive destination map"></section>
+      <header class="glass">
+        <button class="brand" data-action="home" aria-label="BharatDarshnam home">
+          <i data-icon="compass"></i><strong>Bharat<span>Darshnam</span></strong>
+        </button>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            id="query"
+            type="search"
+            placeholder="Search places, states or experiences"
+            aria-label="Search destinations"
+        /></label>
+        <nav>
+          <button data-action="theme" title="Toggle theme" id="theme"></button>
+          <button data-action="saved" id="saved" aria-label="Saved places">
+            <i data-icon="heart"></i><span>Saved</span><b></b>
+          </button>
+          <button data-action="plan" class="primary"><i data-icon="sparkles"></i>Plan a trip</button>
+        </nav>
+      </header>
+      <aside class="glass" id="panel" aria-label="Explore destinations">
+        <div id="browse">
+          <div class="heading">
+            <div>
+              <h1>Discover India</h1>
+              <p id="count" aria-live="polite"></p>
+            </div>
+            <button class="round" data-action="filters" title="Filter by era and nightly budget">
+              <i data-icon="sliders-horizontal"></i>
+            </button>
+          </div>
+          <div class="tabs">
+            <div id="categories"></div>
+            <button data-action="more" title="Scroll categories">
+              <i data-icon="chevron-right"></i>
+            </button>
+          </div>
+          <div id="cards"></div>
+        </div>
+        <div id="detail" hidden></div>
+      </aside>
+      <div class="map-actions">
+        <button class="glass" data-action="circuits">
+          <i data-icon="route"></i>Circuits<i data-icon="chevron-right"></i>
+        </button>
+        <button class="glass" id="area" data-action="area" hidden>
+          <i data-icon="search"></i>Search this area
+        </button>
+      </div>
+      <div class="controls">
+        <button class="glass" data-action="fit" title="Fit destinations">
+          <i data-icon="maximize"></i>
+        </button>
+        <button class="glass" data-action="locate" title="My location">
+          <i data-icon="locate-fixed"></i>
+        </button>
+        <div class="glass">
+          <button data-action="in" title="Zoom in"><i data-icon="plus"></i></button
+          ><button data-action="out" title="Zoom out"><i data-icon="minus"></i></button>
+        </div>
+      </div>
+      <button id="mobile" data-action="mobile"></button>
+      <div id="notice" role="status"></div>
+    </main>
+    <dialog aria-labelledby="dialog-title"></dialog>
   </body>
 </html>

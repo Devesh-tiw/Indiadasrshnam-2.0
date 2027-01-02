@@ -1,3 +1,10 @@
 node_modules/
 .DS_Store
 .env
+
+# Local project notes and isolated React build
+/PROJECT-GUIDE.md
+/UPGRADE-PATH.md
+/QUICK-START.md
+/.react-check/
+/dist/
